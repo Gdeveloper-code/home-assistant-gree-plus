@@ -15,4 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check brand images
+        run: python3 .github/scripts/check_brand_images.py custom_components/*/brand
       - uses: home-assistant/actions/hassfest@master

@@ -12,5 +12,5 @@
   "loggers": [
     "custom_components.gree_plus"
   ],
-  "version": "0.1.2"
+  "version": "0.1.3"
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.3] - 2026-11-30
+
+### Fixed
+
+- Corrected brand images to meet Home Assistant catalog requirements.
+
 ## [0.1.2] - 2026-11-18
 
 ### Fixed
