@@ -64,7 +64,7 @@ class DevState:
     mode: str = ""
     speed: str = ""
     temperature: float | None = None
-    tem_unit: str = "C"
+    tem_unit: str | None = None
 
 
 @dataclass(frozen=True)
@@ -100,7 +100,7 @@ def _parse_detail(raw: dict[str, Any] | None) -> DeviceDetail:
     )
 
 
-def _parse_temperature(state: dict[str, Any]) -> tuple[float | None, str]:
+def _parse_temperature(state: dict[str, Any]) -> tuple[float | None, str | None]:
     """Parse flat temperature fields → (value, temUnit).
 
     In the query response all temperature fields are top-level siblings:
@@ -112,7 +112,9 @@ def _parse_temperature(state: dict[str, Any]) -> tuple[float | None, str]:
     the query state anyway.
     """
     base = state.get("temperature")
-    unit = state.get("temUnit", "C") or "C"
+    unit = state.get("temUnit")
+    if unit not in ("C", "F"):
+        unit = None
     if base is None:
         return None, unit
     try:
@@ -208,7 +210,7 @@ class GRStandardCloud:
                 if resp.status != 200:
                     raise GreeStandardCloudError(resp.status, "HTTP error")
                 result = await resp.json()
-        except ClientError as err:
+        except (ClientError, TimeoutError) as err:
             raise GreeStandardCloudError(-1, f"request failed: {err}") from err
 
         code = result.get("code", 0)

@@ -270,6 +270,7 @@ class GreePlusConfigFlow(ConfigFlow, domain=DOMAIN):
                 step_id="reauth_confirm",
                 data_schema=self._user_schema(),
             )
+        self._region = user_input[CONF_REGION]
         account = user_input["account"].strip()
         password = user_input["password"]
         if not account or not password:

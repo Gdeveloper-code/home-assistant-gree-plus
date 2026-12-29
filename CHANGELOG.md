@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4] - 2026-12-29
+
+### Fixed
+
+- Preserve the air conditioner's temperature unit when changing the setpoint. If the unit is unknown, Home Assistant asks you to refresh the device state.
+- Show recoverable errors when cloud requests time out during sign-in or device communication.
+- Use the selected region when signing in again.
+
 ## [0.1.3] - 2026-11-30
 
 ### Fixed

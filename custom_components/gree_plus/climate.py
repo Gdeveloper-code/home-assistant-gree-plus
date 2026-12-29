@@ -244,11 +244,10 @@ class GreeClimateEntity(GreePlusEntity, ClimateEntity):
         return entry.state if entry else None
 
     @property
-    def _device_unit(self) -> str:
-        """The device's native temperature unit."""
-        if self._state and self._state.tem_unit == "F":
-            return "F"
-        return "C"
+    def _device_unit(self) -> str | None:
+        """The native temperature unit reported by the device."""
+        state = self._state
+        return state.tem_unit if state is not None else None
 
     @override
     @property
@@ -265,18 +264,20 @@ class GreeClimateEntity(GreePlusEntity, ClimateEntity):
     @property
     def min_temp(self) -> float:
         """Protocol range: 16~30 °C / 61~86 °F, in the reported unit."""
-        native = 61.0 if self._device_unit == "F" else 16.0
+        unit = self._device_unit or "C"
+        native = 61.0 if unit == "F" else 16.0
         return TemperatureConverter.convert(
-            native, _DEVICE_UNIT_TO_HA[self._device_unit], self.temperature_unit
+            native, _DEVICE_UNIT_TO_HA[unit], self.temperature_unit
         )
 
     @override
     @property
     def max_temp(self) -> float:
         """Protocol range: 16~30 °C / 61~86 °F, in the reported unit."""
-        native = 86.0 if self._device_unit == "F" else 30.0
+        unit = self._device_unit or "C"
+        native = 86.0 if unit == "F" else 30.0
         return TemperatureConverter.convert(
-            native, _DEVICE_UNIT_TO_HA[self._device_unit], self.temperature_unit
+            native, _DEVICE_UNIT_TO_HA[unit], self.temperature_unit
         )
 
     @property
@@ -305,13 +306,14 @@ class GreeClimateEntity(GreePlusEntity, ClimateEntity):
         report ``temperature: 0`` there and the frontend would show a bogus
         0° setpoint instead of just the mode.
         """
-        if self._state is None or self._state.temperature is None:
+        unit = self._device_unit
+        if unit is None or self._state is None or self._state.temperature is None:
             return None
         if self.hvac_mode is HVACMode.AUTO and not self._auto_temp_allowed:
             return None
         return TemperatureConverter.convert(
             self._state.temperature,
-            _DEVICE_UNIT_TO_HA[self._device_unit],
+            _DEVICE_UNIT_TO_HA[unit],
             self.temperature_unit,
         )
 
@@ -323,7 +325,8 @@ class GreeClimateEntity(GreePlusEntity, ClimateEntity):
         Devices without a temperature sensor report ``0``/empty — show no
         value rather than a bogus 0°.
         """
-        if self._state is None:
+        unit = self._device_unit
+        if unit is None or self._state is None:
             return None
         raw = self._state.raw.get("indoorTem")
         if raw is None or raw in ("", 0, "0"):
@@ -335,7 +338,7 @@ class GreeClimateEntity(GreePlusEntity, ClimateEntity):
         if indoor == 0:
             return None
         return TemperatureConverter.convert(
-            indoor, _DEVICE_UNIT_TO_HA[self._device_unit], self.temperature_unit
+            indoor, _DEVICE_UNIT_TO_HA[unit], self.temperature_unit
         )
 
     @override
@@ -459,12 +462,17 @@ class GreeClimateEntity(GreePlusEntity, ClimateEntity):
         """
         if ATTR_TEMPERATURE not in kwargs:
             return
+        unit = self._device_unit
+        if unit is None:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="temperature_unit_unknown",
+            )
         if self.hvac_mode == HVACMode.AUTO and not self._auto_temp_allowed:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="auto_mode_no_temperature",
             )
-        unit = self._device_unit
         native_min, native_max = (61.0, 86.0) if unit == "F" else (16.0, 30.0)
         step = 0.5 if unit == "C" and self._fraction_channel is not None else 1.0
         target = TemperatureConverter.convert(

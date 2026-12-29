@@ -211,7 +211,7 @@ class GROauthControl:
                     authorize_url, timeout=_REQUEST_TIMEOUT, allow_redirects=True
                 ) as resp:
                     await resp.read()
-            except ClientError as err:
+            except (ClientError, TimeoutError) as err:
                 raise GreeOAuthError(f"authorize request failed: {err}") from err
 
             hashed_password = _md5(_md5(password) + password)
@@ -222,7 +222,7 @@ class GROauthControl:
                     timeout=_REQUEST_TIMEOUT,
                 ) as resp:
                     tellogin = await resp.json(content_type=None)
-            except ClientError as err:
+            except (ClientError, TimeoutError) as err:
                 raise GreeOAuthError(f"tellogin request failed: {err}") from err
             if not isinstance(tellogin, dict) or tellogin.get("code") != 200:
                 msg = (
@@ -237,7 +237,7 @@ class GROauthControl:
                     f"{self.base_url}{_AUTH_PAGE_PATH}", timeout=_REQUEST_TIMEOUT
                 ) as resp:
                     auth_body = await resp.text()
-            except ClientError as err:
+            except (ClientError, TimeoutError) as err:
                 raise GreeOAuthError(f"auth page request failed: {err}") from err
 
             auth_inputs: dict[str, str] = {}
@@ -256,7 +256,7 @@ class GROauthControl:
                     "POST",
                     auth_data,
                 )
-            except ClientError as err:
+            except (ClientError, TimeoutError) as err:
                 raise GreeOAuthError(f"auth confirm request failed: {err}") from err
         if not code:
             raise OAuthInteractionRequired(
@@ -297,7 +297,7 @@ class GROauthControl:
                 if resp.status != 200:
                     raise GreeOAuthError(f"token endpoint returned HTTP {resp.status}")
                 payload = await resp.json()
-        except (ClientError, ValueError) as err:
+        except (ClientError, TimeoutError, ValueError) as err:
             raise GreeOAuthError("Token endpoint request failed") from err
 
         if isinstance(payload, dict) and payload.get("error") in (
@@ -374,7 +374,7 @@ class GROauthControl:
                 if resp.status != 200:
                     raise GreeOAuthError(f"userinfo returned HTTP {resp.status}")
                 payload = await resp.json()
-        except ClientError as err:
+        except (ClientError, TimeoutError) as err:
             raise GreeOAuthError(f"userinfo request failed: {err}") from err
 
         data = payload.get("data")

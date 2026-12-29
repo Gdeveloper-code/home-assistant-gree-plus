@@ -112,6 +112,9 @@
     }
   },
   "exceptions": {
+    "temperature_unit_unknown": {
+      "message": "The air conditioner’s temperature unit is unknown. Refresh the device state and try again."
+    },
     "auto_mode_no_temperature": {
       "message": "The temperature cannot be adjusted in auto mode on this device."
     },

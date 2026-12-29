@@ -127,6 +127,9 @@
         "device_offline": {
             "message": "The device is offline or did not respond: {message}"
         },
+        "temperature_unit_unknown": {
+            "message": "The air conditioner\u2019s temperature unit is unknown. Refresh the device state and try again."
+        },
         "turn_off_before_mode_change": {
             "message": "This device must be turned off before switching modes."
         }

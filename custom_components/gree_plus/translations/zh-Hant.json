@@ -1,5 +1,8 @@
 {
   "exceptions": {
+    "temperature_unit_unknown": {
+      "message": "無法確定冷氣使用的溫度單位。請重新整理裝置狀態後再試。"
+    },
     "authentication_failed": {
       "message": "帳號授權已過期或遭拒絕。請重新登入以繼續使用。"
     },

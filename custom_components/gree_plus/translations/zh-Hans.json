@@ -112,6 +112,9 @@
     }
   },
   "exceptions": {
+    "temperature_unit_unknown": {
+      "message": "无法确定空调使用的温度单位。请刷新设备状态后重试。"
+    },
     "authentication_failed": {
       "message": "账号授权已过期或被拒绝，请重新登录以继续使用。"
     },
