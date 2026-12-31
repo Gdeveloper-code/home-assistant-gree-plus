@@ -10,7 +10,7 @@
 
 <p align="center">
   <img alt="Home Assistant 2026.9.1+" src="https://img.shields.io/badge/Home%20Assistant-2026.9.1%2B-41BDF5?logo=home-assistant&logoColor=white">
-  <img alt="HACS custom integration" src="https://img.shields.io/badge/HACS-Custom-41BDF5">
+  <img alt="Available in Home Assistant Marketplace" src="https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5">
   <img alt="Release 0.1.1" src="https://img.shields.io/badge/Release-0.1.1-blue">
 </p>
 
@@ -19,8 +19,6 @@
 Connect supported GREE+ air conditioners to Home Assistant.
 
 > Cloud service availability may change or be interrupted.
-
-> **HACS availability:** This repository is not yet listed in the HACS default catalog. To install it, add `https://github.com/Gdeveloper-code/home-assistant-gree-plus` under **HACS > Integrations > ⋮ > Custom repositories**, select **Integration**, and click **Add**.
 
 ## Supported Controls
 
@@ -40,10 +38,17 @@ Connect supported GREE+ air conditioners to Home Assistant.
 
 ## Quick Start
 
-1. Open HACS in Home Assistant.
-2. Add this repository as a custom repository in the **Integration** category.
-3. Download **Gree Plus** and restart Home Assistant.
-4. Open **Settings > Devices & services > Add integration** and select **Gree Plus**.
+### Home Assistant 2026.11 or newer
+
+1. Open **Settings > Marketplace** and search for **Gree Plus**.
+2. Open **Gree Plus**, select **Install**, and confirm the installation.
+3. Follow the setup prompts. If you close setup, add **Gree Plus** from **Settings > Devices & services > Add integration**.
+
+### Home Assistant 2026.9.1 through 2026.10.x
+
+1. Open **HACS** and search for **Gree Plus** in the default catalog.
+2. Download **Gree Plus** and restart Home Assistant.
+3. Open **Settings > Devices & services > Add integration**, select **Gree Plus**, and follow the setup prompts.
 
 ## Authentication and Configuration
 
