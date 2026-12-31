@@ -4,8 +4,6 @@
 
 將受支援的 GREE+ 空調接入 Home Assistant。
 
-> **HACS 收錄狀態：** 本儲存庫尚未列入 HACS 預設目錄。安裝時請開啟 **HACS > Integrations > ⋮ > Custom repositories**，新增 `https://github.com/Gdeveloper-code/home-assistant-gree-plus`，類型選擇 **Integration**，然後點選 **Add**。
-
 ## 功能
 
 - 控制開關、運行模式、目標溫度和風速。
@@ -21,10 +19,17 @@
 
 ## 安裝
 
-1. 在 Home Assistant 中開啟 HACS。
-2. 將本儲存庫新增為類別為 **Integration** 的自訂儲存庫。
-3. 下載 **Gree Plus** 並重新啟動 Home Assistant。
-4. 前往 **設定 > 裝置與服務 > 新增整合**，選擇 **Gree Plus**。
+### Home Assistant 2026.11 及以上
+
+1. 開啟 **設定 > Marketplace**，搜尋 **Gree Plus**。
+2. 開啟 **Gree Plus**，點選 **安裝**並確認。
+3. 依照畫面指示完成設定。如果已關閉設定畫面，可前往 **設定 > 裝置與服務 > 新增整合**，選擇 **Gree Plus**。
+
+### Home Assistant 2026.9.1 至 2026.10.x
+
+1. 開啟 **HACS**，在預設目錄中搜尋 **Gree Plus**。
+2. 下載 **Gree Plus** 並重新啟動 Home Assistant。
+3. 前往 **設定 > 裝置與服務 > 新增整合**，選擇 **Gree Plus** 並依照畫面指示完成設定。
 
 ## 設定
 

@@ -4,8 +4,6 @@
 
 Connectez les climatiseurs GREE+ pris en charge à Home Assistant.
 
-> **Disponibilité dans HACS :** Ce dépôt ne figure pas encore dans le catalogue par défaut de HACS. Ajoutez `https://github.com/Gdeveloper-code/home-assistant-gree-plus` dans **HACS > Integrations > ⋮ > Custom repositories**, sélectionnez **Integration**, puis cliquez sur **Add**.
-
 ## Fonctionnalités
 
 - Commande de l’alimentation, du mode HVAC, de la température cible et de la vitesse de ventilation.
@@ -21,10 +19,17 @@ Connectez les climatiseurs GREE+ pris en charge à Home Assistant.
 
 ## Installation
 
-1. Ouvrez HACS dans Home Assistant.
-2. Ajoutez ce dépôt comme dépôt personnalisé dans la catégorie **Integration**.
-3. Téléchargez **Gree Plus**, puis redémarrez Home Assistant.
-4. Ouvrez **Paramètres > Appareils et services > Ajouter une intégration** et sélectionnez **Gree Plus**.
+### Home Assistant 2026.11 ou version ultérieure
+
+1. Ouvrez **Paramètres > Marketplace** et recherchez **Gree Plus**.
+2. Ouvrez **Gree Plus**, sélectionnez **Installer** et confirmez l’installation.
+3. Suivez les étapes de configuration. Si vous fermez l’écran de configuration, vous pouvez ajouter **Gree Plus** depuis **Paramètres > Appareils et services > Ajouter une intégration**.
+
+### Home Assistant 2026.9.1 à 2026.10.x
+
+1. Ouvrez **HACS** et recherchez **Gree Plus** dans le catalogue par défaut.
+2. Téléchargez **Gree Plus** et redémarrez Home Assistant.
+3. Ouvrez **Paramètres > Appareils et services > Ajouter une intégration**, sélectionnez **Gree Plus** et suivez les étapes de configuration.
 
 ## Configuration
 

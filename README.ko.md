@@ -4,8 +4,6 @@
 
 지원되는 GREE+ 에어컨을 Home Assistant에 연결합니다.
 
-> **HACS 등록 상태:** 이 저장소는 아직 HACS 기본 카탈로그에 등록되지 않았습니다. 설치하려면 **HACS > Integrations > ⋮ > Custom repositories**에서 `https://github.com/Gdeveloper-code/home-assistant-gree-plus`를 추가하고 **Integration**을 선택한 다음 **Add**를 누르세요.
-
 ## 기능
 
 - 전원, HVAC 모드, 목표 온도 및 팬 속도 제어.
@@ -21,10 +19,17 @@
 
 ## 설치
 
-1. Home Assistant에서 HACS를 엽니다.
-2. 이 저장소를 **Integration** 범주의 사용자 지정 저장소로 추가합니다.
-3. **Gree Plus**를 다운로드하고 Home Assistant를 다시 시작합니다.
-4. **설정 > 기기 및 서비스 > 통합 구성요소 추가**를 열고 **Gree Plus**를 선택합니다.
+### Home Assistant 2026.11 이상
+
+1. **설정 > Marketplace**를 열고 **Gree Plus**를 검색합니다.
+2. **Gree Plus** 페이지에서 **설치**를 선택하고 설치를 확인합니다.
+3. 화면의 안내에 따라 설정을 완료합니다. 설정 화면을 닫았다면 **설정 > 기기 및 서비스 > 통합 구성요소 추가**에서 **Gree Plus** 항목을 추가할 수 있습니다.
+
+### Home Assistant 2026.9.1~2026.10.x
+
+1. **HACS**를 열고 기본 카탈로그에서 **Gree Plus**를 검색합니다.
+2. **Gree Plus**를 다운로드하고 Home Assistant를 다시 시작합니다.
+3. **설정 > 기기 및 서비스 > 통합 구성요소 추가**에서 **Gree Plus** 항목을 선택하고 화면의 안내를 따릅니다.
 
 ## 구성
 

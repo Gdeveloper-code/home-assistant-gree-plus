@@ -4,8 +4,6 @@
 
 Conecta equipos de aire acondicionado GREE+ compatibles con Home Assistant.
 
-> **Disponibilidad en HACS:** Este repositorio aún no aparece en el catálogo predeterminado de HACS. Añade `https://github.com/Gdeveloper-code/home-assistant-gree-plus` en **HACS > Integrations > ⋮ > Custom repositories**, selecciona **Integration** y pulsa **Add**.
-
 ## Funciones
 
 - Control de encendido, modo HVAC, temperatura objetivo y velocidad del ventilador.
@@ -21,10 +19,17 @@ Conecta equipos de aire acondicionado GREE+ compatibles con Home Assistant.
 
 ## Instalación
 
-1. Abra HACS en Home Assistant.
-2. Añada este repositorio como repositorio personalizado de la categoría **Integration**.
-3. Descargue **Gree Plus** y reinicie Home Assistant.
-4. Abra **Ajustes > Dispositivos y servicios > Añadir integración** y seleccione **Gree Plus**.
+### Home Assistant 2026.11 o posterior
+
+1. Abra **Ajustes > Marketplace** y busque **Gree Plus**.
+2. Abra **Gree Plus**, seleccione **Instalar** y confirme la instalación.
+3. Siga los pasos de configuración. Si cierra la pantalla de configuración, puede añadir **Gree Plus** desde **Ajustes > Dispositivos y servicios > Añadir integración**.
+
+### Home Assistant 2026.9.1 a 2026.10.x
+
+1. Abra **HACS** y busque **Gree Plus** en el catálogo predeterminado.
+2. Descargue **Gree Plus** y reinicie Home Assistant.
+3. Abra **Ajustes > Dispositivos y servicios > Añadir integración**, seleccione **Gree Plus** y siga los pasos de configuración.
 
 ## Configuración
 
